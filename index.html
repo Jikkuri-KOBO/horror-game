@@ -12,41 +12,44 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;col
 #game{position:relative;width:100%;height:100%;overflow:hidden}
 canvas{width:100%;height:100%;display:block}
 #hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 7px #000}
-#brand{position:absolute;top:calc(env(safe-area-inset-top) + 15px);left:15px;font-size:12px;letter-spacing:2px}
-#task{position:absolute;top:calc(env(safe-area-inset-top) + 15px);right:15px;text-align:right;font-size:11px;max-width:55%;color:#ddd}
+#brand{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;font-size:12px;letter-spacing:2px}
+#task{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;text-align:right;font-size:11px;max-width:57%;color:#ddd}
+#inventory{position:absolute;left:14px;top:58px;font-size:11px;color:#ddd}
 #cross{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ddd;border-radius:50%;transform:translate(-50%,-50%)}
-#msg{position:absolute;top:16%;left:50%;transform:translateX(-50%);width:88%;max-width:450px;padding:13px;background:#090c12e8;border:1px solid #65717b;border-radius:9px;text-align:center;font-size:13px;line-height:1.7;opacity:0;transition:.2s}
+#msg{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:88%;max-width:460px;padding:14px;background:#090c12ed;border:1px solid #777;border-radius:9px;text-align:center;font-size:13px;line-height:1.8;opacity:0;transition:.25s}
 #msg.on{opacity:1}
-#inventory{position:absolute;left:15px;top:65px;font-size:11px;color:#d6d6d6}
 #bottomhint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:#bbb}
 #mobile{display:none;position:absolute;inset:0;pointer-events:none}
-#look{position:absolute;right:0;top:17%;width:62%;bottom:0;pointer-events:auto;touch-action:none}
-#stickBase{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom) + 35px);width:135px;height:135px;border-radius:50%;background:#aab3c02b;border:2px solid #ffffff55;display:grid;place-items:center;pointer-events:auto;z-index:3;touch-action:none}
-#stick{width:55px;height:55px;border-radius:50%;background:#bfc8d088;border:2px solid #ffffffaa;pointer-events:none}
-button{color:white;background:#161c26e8;border:1px solid #ffffff66;border-radius:13px;font:inherit;touch-action:none}
-#act{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom) + 115px);width:82px;height:59px;background:#713c45e8;border-color:#c98b91;pointer-events:auto;z-index:4}
-#light{position:absolute;right:28px;bottom:calc(env(safe-area-inset-bottom) + 43px);width:70px;height:51px;pointer-events:auto;z-index:4}
-#start,#ending,#journal{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(#030509bd,#030509f2);z-index:10}
-.card{width:min(460px,100%);padding:25px;background:#10151d;border:1px solid #626a76;border-radius:15px;text-align:center;box-shadow:0 20px 80px #000}
+#look{position:absolute;right:0;top:15%;width:62%;bottom:0;pointer-events:auto;touch-action:none}
+#stickBase{position:absolute;left:20px;bottom:calc(env(safe-area-inset-bottom) + 30px);width:130px;height:130px;border-radius:50%;background:#aab3c02b;border:2px solid #ffffff55;display:grid;place-items:center;pointer-events:auto;z-index:3;touch-action:none}
+#stick{width:53px;height:53px;border-radius:50%;background:#bfc8d088;border:2px solid #ffffffaa;pointer-events:none}
+button{color:white;background:#161c26ed;border:1px solid #ffffff66;border-radius:13px;font:inherit;touch-action:manipulation}
+#act{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 105px);width:85px;height:60px;background:#713c45ed;border-color:#c98b91;pointer-events:auto;z-index:4}
+#light{position:absolute;right:27px;bottom:calc(env(safe-area-inset-bottom) + 35px);width:72px;height:52px;pointer-events:auto;z-index:4}
+#start,#ending,#journal{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(#030509d9,#030509f5);z-index:10}
+.card{width:min(460px,100%);max-height:90%;overflow:auto;padding:25px;background:#10151d;border:1px solid #626a76;border-radius:15px;text-align:center;box-shadow:0 20px 80px #000}
 .card h1{font-size:clamp(25px,7vw,35px);letter-spacing:4px;margin:10px 0}
-.card p{font-size:13px;line-height:2;color:#c6c9ce}
+.card p{font-size:13px;line-height:2;color:#c6c9ce;white-space:pre-line}
 .eyebrow{font-size:10px;letter-spacing:4px;color:#bd858c}
 .primary{width:100%;padding:15px;background:#713c45;border:1px solid #c17b84;margin-top:10px;font-weight:bold}
 #ending,#journal{display:none}
 #journal{z-index:8}
 #journal .card{text-align:left}
+#journalTitle{color:#d9a3a8}
 #journalClose{width:100%;padding:12px;margin-top:10px}
+#evidenceCount{font-size:11px;color:#bd858c;letter-spacing:2px}
 @media(pointer:coarse){#mobile{display:block}#bottomhint{display:none}}
-@media(max-width:380px){#stickBase{width:115px;height:115px}#stick{width:47px;height:47px}}
+@media(max-width:380px){#stickBase{width:112px;height:112px}#stick{width:46px;height:46px}}
 </style>
 </head>
 <body>
 <div id="game">
 <canvas id="screen"></canvas>
+
 <div id="hud">
  <div id="brand">午前2時17分｜閉鎖病棟</div>
  <div id="task">目的：受付で手がかりを探す</div>
- <div id="inventory">所持品：なし</div>
+ <div id="inventory">調査記録：0件</div>
  <div id="cross"></div>
  <div id="msg"></div>
  <div id="bottomhint">WASD 移動 / マウス 視点 / E 調べる / F ライト</div>
@@ -64,7 +67,8 @@ button{color:white;background:#161c26e8;border:1px solid #ffffff66;border-radius
   <div class="eyebrow">FIRST PERSON HORROR</div>
   <h1>午前2時17分</h1>
   <p>閉鎖された病院で目を覚ました。</p>
-  <p>非常灯だけが、長い廊下を赤く照らしている。<br>遠くで、ナースコールが鳴った。</p>
+  <p>非常灯だけが、長い廊下を赤く照らしている。
+遠くで、ナースコールが鳴った。</p>
   <p>病院を探索し、隠された記録を見つけて脱出しよう。</p>
   <button class="primary" id="startBtn">探索を開始する</button>
  </div>
@@ -72,7 +76,9 @@ button{color:white;background:#161c26e8;border:1px solid #ffffff66;border-radius
 
 <div id="journal">
  <div class="card">
+  <div class="eyebrow">HOSPITAL ARCHIVE</div>
   <h2 id="journalTitle">記録</h2>
+  <div id="evidenceCount"></div>
   <p id="journalText"></p>
   <button class="primary" id="journalClose">閉じる</button>
  </div>
@@ -99,8 +105,14 @@ let flash=true;
 let keys={};
 let touch={x:0,y:0};
 let zBuffer=[];
-let flicker=0;
 let last=0;
+let gameTime=0;
+let messageTimer=null;
+let nurseVisible=false;
+let nurseUntil=0;
+let nurseX=0,nurseY=0;
+let nursePhase=0;
+let scareCount=0;
 
 const map=[
 "111111111111111",
@@ -117,8 +129,16 @@ const map=[
 ];
 
 const state={
- note:false,key:false,fuse:false,power:false,
- ending:false
+ note:false,
+ key:false,
+ fuse:false,
+ power:false,
+ camera:false,
+ medicine:false,
+ roster:false,
+ patient:false,
+ ending:false,
+ evidence:0
 };
 
 function resize(){
@@ -136,8 +156,8 @@ function wall(x,y){
 function message(t){
  $('msg').textContent=t;
  $('msg').classList.add('on');
- clearTimeout(message.timer);
- message.timer=setTimeout(()=>$('msg').classList.remove('on'),3200);
+ clearTimeout(messageTimer);
+ messageTimer=setTimeout(()=>$('msg').classList.remove('on'),3800);
 }
 
 function task(t){
@@ -145,12 +165,7 @@ function task(t){
 }
 
 function inventory(){
- let a=[];
- if(state.note)a.push('診療記録');
- if(state.key)a.push('小さな鍵');
- if(state.fuse)a.push('ヒューズ');
- if(state.power)a.push('電源復旧');
- $('inventory').textContent='所持品：'+(a.join('・')||'なし');
+ $('inventory').textContent='調査記録：'+state.evidence+'件 / 4件';
 }
 
 function distance(x,y){
@@ -160,6 +175,7 @@ function distance(x,y){
 function record(title,text){
  $('journalTitle').textContent=title;
  $('journalText').textContent=text;
+ $('evidenceCount').textContent='調査記録 '+state.evidence+' / 4';
  $('journal').style.display='grid';
 }
 
@@ -167,68 +183,275 @@ function finish(good){
  active=false;
  state.ending=true;
  $('ending').style.display='grid';
- if(good){
+
+ if(good && state.evidence>=4){
+  $('endingTitle').textContent='TRUE END｜午前2時17分';
+  $('endingText').textContent=
+  '非常扉のロックが外れた。\n\n' +
+  'あなたは外へ飛び出し、病院を振り返った。\n\n' +
+  'その瞬間、すべての記憶が戻る。\n\n' +
+  '10年前、この病院で起きた事故。\n' +
+  'そして、夜勤中だったあなた自身の記録。\n\n' +
+  'あなたは患者ではなかった。\n' +
+  'あの日からずっと、病院の夜勤を続けていたのだ。\n\n' +
+  '午前2時17分。\n' +
+  'ようやく、勤務終了の時間が訪れた。';
+ }else if(good){
   $('endingTitle').textContent='END 01｜夜明け';
-  $('endingText').textContent='非常扉のロックが外れた。冷たい外気が流れ込む。振り返ると、病院の窓には誰もいないはずの病室に、ひとつだけ明かりが灯っていた。あなたは朝の光へ歩き出した。';
+  $('endingText').textContent=
+  '非常扉のロックが外れた。\n\n' +
+  '冷たい外気が流れ込む。\n' +
+  'あなたは朝の光へ歩き出した。\n\n' +
+  'しかし、病院の窓には誰もいないはずの病室に、ひとつだけ明かりが灯っていた。';
  }else{
   $('endingTitle').textContent='END 02｜記録の続き';
-  $('endingText').textContent='非常扉の向こうに出たはずなのに、そこは見覚えのある受付だった。机の上の記録用紙に、あなたの名前がゆっくりと浮かび上がる。';
+  $('endingText').textContent=
+  '非常扉の向こうに出たはずなのに、そこは見覚えのある受付だった。\n\n' +
+  '机の上の記録用紙に、あなたの名前がゆっくりと浮かび上がる。\n\n' +
+  '記録は、まだ終わっていない。';
+ }
+}
+
+function triggerNurse(){
+ if(nurseVisible)return;
+
+ let found=false;
+ for(let d=4.5;d>=1.5;d-=.25){
+  const tx=px+Math.cos(dir)*d;
+  const ty=py+Math.sin(dir)*d;
+  if(!wall(tx,ty)){
+   nurseX=tx;
+   nurseY=ty;
+   found=true;
+   break;
+  }
+ }
+
+ if(!found)return;
+
+ nurseVisible=true;
+ nurseUntil=performance.now()+5500;
+ nursePhase=0;
+ scareCount++;
+ message('……廊下の奥に、誰か立っている。');
+}
+
+function investigate(title,text){
+ state.evidence++;
+ inventory();
+ record(title,text);
+
+ if(state.evidence===2){
+  task('廊下の奥を確認する');
+  setTimeout(()=>{
+   if(active)triggerNurse();
+  },500);
+ }
+
+ if(state.evidence===3){
+  task('患者記録を照合する');
+  message('ナースコールが鳴った。');
+ }
+
+ if(state.evidence>=4){
+  task('非常扉の鍵と電源を確保する');
  }
 }
 
 const objects=[
- {x:3.5,y:1.5,r:1,run(){
-  state.note=true;inventory();
-  record('夜勤記録','午前2時17分。地下の保管室で予備ヒューズを確認。非常扉の鍵は病室B-07に保管。電源盤を復旧させない限り、非常扉は開かない。最後の一行。「ナースコールが鳴っても、返事をしてはいけない。」');
-  task('病室B-07で鍵を探す');
- }},
- {x:12.5,y:3.5,r:1,run(){
-  if(!state.key){
-   state.key=true;inventory();
-   record('小さな鍵','B-07と刻まれた古い鍵。金属がひどく冷たい。');
-   task('地下の保管室でヒューズを探す');
-  }else message('鍵が落ちていた場所には、もう何もない。');
- }},
- {x:3.5,y:9.5,r:1,run(){
-  if(!state.fuse){
-   state.fuse=true;inventory();
-   record('予備ヒューズ','埃をかぶった箱の中に、未使用のヒューズが一本残っていた。');
-   task('受付裏の電源盤を復旧する');
-  }else message('ヒューズの箱は空だ。');
- }},
- {x:7.5,y:5.5,r:1,run(){
-  if(!state.note)message('受付のカウンター。書類が散らばっている。');
-  else record('受付の案内','非常扉：東側廊下の突き当たり。電源盤：受付裏。病室B-07：東病棟。');
- }},
- {x:7.5,y:1.5,r:1,run(){
-  if(!state.fuse){
-   message('電源盤のカバーが開いている。ヒューズが足りない。');
-   return;
+ {
+  x:3.5,y:1.5,r:1.25,type:'note',
+  run(){
+   if(!state.note){
+    state.note=true;
+    inventory();
+    record('夜勤記録・午前2時17分',
+    '【夜勤記録】\n\n' +
+    '午前2時17分。\n' +
+    '東病棟のナースコールが鳴った。\n\n' +
+    'しかし、東病棟は10年前に閉鎖されている。\n\n' +
+    '受話器を取ると、女性の声が聞こえた。\n\n' +
+    '「まだ、そこにいるんですか？」\n\n' +
+    '最後のページには、赤い文字でこう記されている。\n\n' +
+    '『ナースコールが鳴っても、返事をしてはいけない。』');
+    task('東病棟で患者の記録を探す');
+   }else{
+    message('夜勤記録には、もう新しい情報はない。');
+   }
   }
-  if(!state.power){
-   state.power=true;inventory();
-   task('東側廊下の非常扉へ向かう');
-   message('ヒューズを取り付けた。遠くで古い照明が点灯した。');
-  }else message('電源は復旧している。');
- }},
- {x:13.5,y:9.5,r:1,run(){
-  if(!state.power){message('非常扉は電子ロックで閉ざされている。');return}
-  if(!state.key){message('手動ラッチに鍵が必要だ。');return}
-  message('鍵を差し込む。背後でナースコールが鳴った。');
-  setTimeout(()=>finish(true),1300);
- }}
+ },
+ {
+  x:12.5,y:3.5,r:1.2,type:'key',
+  run(){
+   if(!state.key){
+    state.key=true;
+    inventory();
+    record('B-07の鍵',
+    '古い鍵を見つけた。\n\n' +
+    'タグには「B-07」と刻まれている。\n\n' +
+    '裏側には、小さな文字でこう書かれている。\n\n' +
+    '「患者には絶対に渡さないこと」');
+    task('地下の保管室でヒューズを探す');
+   }else{
+    message('鍵が落ちていた場所には、もう何もない。');
+   }
+  }
+ },
+ {
+  x:3.5,y:9.5,r:1.2,type:'fuse',
+  run(){
+   if(!state.fuse){
+    state.fuse=true;
+    inventory();
+    record('予備ヒューズ',
+    '地下の保管室に、未使用のヒューズが残されていた。\n\n' +
+    '箱には「非常電源用」と書かれている。\n\n' +
+    '箱の内側には、誰かの爪で引っかいたような文字がある。\n\n' +
+    '「電気をつけないで」');
+    task('受付裏の電源盤を復旧する');
+   }else{
+    message('ヒューズの箱は空だ。');
+   }
+  }
+ },
+ {
+  x:7.5,y:5.5,r:1.25,type:'reception',
+  run(){
+   record('受付の案内',
+   '受付に残された案内板。\n\n' +
+   '東病棟：B-01〜B-12\n' +
+   '地下保管室：職員専用\n' +
+   '非常扉：東側廊下の突き当たり\n\n' +
+   '案内板の隅に、手書きのメモが貼られている。\n\n' +
+   '「午前2時17分以降、東病棟へ立ち入らないこと」');
+  }
+ },
+ {
+  x:7.5,y:1.5,r:1.2,type:'power',
+  run(){
+   if(!state.fuse){
+    message('電源盤のカバーが開いている。ヒューズが足りない。');
+    return;
+   }
+   if(!state.power){
+    state.power=true;
+    inventory();
+    task('東側廊下の非常扉へ向かう');
+    message('ヒューズを取り付けた。古い照明が点灯した。');
+   }else{
+    message('電源は復旧している。');
+   }
+  }
+ },
+ {
+  x:13.5,y:9.5,r:1.2,type:'exit',
+  run(){
+   if(!state.power){
+    message('非常扉は電子ロックで閉ざされている。');
+    return;
+   }
+   if(!state.key){
+    message('手動ラッチに鍵が必要だ。');
+    return;
+   }
+   message('鍵を差し込む。背後でナースコールが鳴った。');
+   setTimeout(()=>finish(true),1800);
+  }
+ },
+ {
+  x:4.5,y:5.5,r:1.2,type:'camera',
+  run(){
+   if(!state.camera){
+    state.camera=true;
+    investigate('監視カメラの記録',
+    '【監視映像・再生履歴】\n\n' +
+    '午前2時17分。\n' +
+    '東病棟の廊下に人影が映っている。\n\n' +
+    '人物はナース服を着ている。\n' +
+    'しかし、この時間帯に勤務していた職員は存在しない。\n\n' +
+    '映像を拡大すると、ナースはカメラではなく、こちらを見ている。\n\n' +
+    'さらに奇妙なことに、撮影日時は明日の日付になっている。');
+   }else{
+    message('監視映像は砂嵐に変わっている。');
+   }
+  }
+ },
+ {
+  x:9.5,y:5.5,r:1.2,type:'medicine',
+  run(){
+   if(!state.medicine){
+    state.medicine=true;
+    investigate('薬品管理表',
+    '【薬品管理表】\n\n' +
+    '睡眠導入剤の使用記録。\n\n' +
+    '使用時刻は、毎晩午前2時17分。\n\n' +
+    '患者番号はすべて「0217」。\n\n' +
+    'しかし、その番号は病院の登録システムに存在しない。\n\n' +
+    '最終確認者の欄には、あなたの名前が記されている。\n\n' +
+    'その下には、さらに小さな文字でこうある。\n\n' +
+    '「本人には知らせないこと」');
+   }else{
+    message('薬品管理表には新しい情報はない。');
+   }
+  }
+ },
+ {
+  x:5.5,y:7.5,r:1.2,type:'roster',
+  run(){
+   if(!state.roster){
+    state.roster=true;
+    investigate('夜勤勤務表',
+    '【職員勤務表】\n\n' +
+    '今月の夜勤担当者。\n\n' +
+    '毎日、同じ名前が記載されている。\n\n' +
+    'それは、あなたの名前だった。\n\n' +
+    '勤務開始日：10年前\n' +
+    '勤務終了日：記載なし\n\n' +
+    '紙の裏側には、鉛筆でこう書かれている。\n\n' +
+    '「この病院から出た人はいない」');
+   }else{
+    message('勤務表には、あなたの名前が並んでいる。');
+   }
+  }
+ },
+ {
+  x:8.5,y:7.5,r:1.2,type:'patient',
+  run(){
+   if(!state.patient){
+    state.patient=true;
+    investigate('患者記録・0217',
+    '【患者記録 0217】\n\n' +
+    '患者名：あなた\n' +
+    '入院日：10年前\n' +
+    '担当職員：不明\n' +
+    '退院予定：未定\n\n' +
+    '備考：本人は自分が職員であると認識している。\n\n' +
+    '最終ページには、震えた文字でこう書かれている。\n\n' +
+    '「午前2時17分になったら、必ず目を覚ます。何度でも。」');
+   }else{
+    message('患者記録は何度読んでも変わらない。');
+   }
+  }
+ }
 ];
 
 function interact(){
- if(!active)return;
+ if(!active || $('journal').style.display==='grid')return;
+
  let best=null,bd=99;
+
  for(const o of objects){
   const d=distance(o.x,o.y);
   let a=Math.atan2(o.y-py,o.x-px)-dir;
   while(a>Math.PI)a-=Math.PI*2;
   while(a< -Math.PI)a+=Math.PI*2;
-  if(d<o.r&&Math.abs(a)<.9&&d<bd){best=o;bd=d}
+
+  if(d<o.r && Math.abs(a)<.95 && d<bd){
+   best=o;
+   bd=d;
+  }
  }
+
  if(best)best.run();
  else message('近くに調べられるものはない。');
 }
@@ -247,13 +470,16 @@ function drawFloor(){
  ctx.fillStyle=g;
  ctx.fillRect(0,H*.48,W,H*.52);
 
- // 床のタイル
  for(let i=1;i<=13;i++){
   let y=H*.48+(i/14)*(H*.52);
   ctx.strokeStyle=`rgba(180,170,160,${.07+i*.003})`;
   ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(W,y);
+  ctx.stroke();
  }
+
  for(let i=-5;i<=5;i++){
   ctx.strokeStyle='#aaa9a015';
   ctx.beginPath();
@@ -268,38 +494,52 @@ function drawWallColumn(i,rays,fov){
  const a=dir+cameraX*fov/2;
  const rx=Math.cos(a),ry=Math.sin(a);
  let d=0,hitX=0,hitY=0,side=0;
+
  while(d<18){
   d+=.025;
   const x=px+rx*d,y=py+ry*d;
-  if(wall(x,y)){hitX=x;hitY=y;break}
+  if(wall(x,y)){
+   hitX=x;
+   hitY=y;
+   break;
+  }
  }
+
  const corrected=Math.max(.05,d*Math.cos(a-dir));
  zBuffer[i]=corrected;
+
  const height=Math.min(H*1.7,H*.88/corrected);
  const top=H*.48-height/2;
- const frac=(Math.abs(rx)>Math.abs(ry))?hitY-Math.floor(hitY):hitX-Math.floor(hitX);
+ const frac=(Math.abs(rx)>Math.abs(ry))?
+  hitY-Math.floor(hitY):hitX-Math.floor(hitX);
+
  side=Math.abs(rx)>Math.abs(ry)?0:1;
+
  const beam=Math.max(0,1-Math.abs(cameraX)*1.65);
  let shade=flash?Math.max(.12,.75*beam+.16):.13;
  shade*=1/(1+corrected*.32);
+
  const tile=Math.floor(hitY*3+hitX*2)%2;
  const mortar=(Math.floor(hitY*5)%2===0);
+
  let base=side===0?[100,91,87]:[79,82,87];
- let noise=(Math.sin(frac*80+hitX*17+hitY*9)*7);
+ let noise=Math.sin(frac*80+hitX*17+hitY*9)*7;
+
  let r=(base[0]+noise)*(shade*1.8);
  let g=(base[1]+noise)*(shade*1.8);
  let b=(base[2]+noise)*(shade*1.8);
+
  if(tile===0){r*=.9;g*=.91;b*=.94}
  if(mortar&&frac<.025){r*=.55;g*=.55;b*=.55}
+
  ctx.fillStyle=`rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`;
  ctx.fillRect(i*W/rays,top,W/rays+1,height);
 
- // 壁の汚れ
  if(i%37===0&&corrected<7){
   ctx.fillStyle=`rgba(10,10,10,${shade})`;
   ctx.fillRect(i*W/rays,top+height*.2,W/rays+1,height*.18);
  }
- // 赤い非常灯の雰囲気
+
  if(i%53<2){
   ctx.fillStyle=`rgba(105,15,20,${.12/(corrected*.4+1)})`;
   ctx.fillRect(i*W/rays,top,W/rays+1,height);
@@ -308,24 +548,38 @@ function drawWallColumn(i,rays,fov){
 
 function drawObjects(){
  const sorted=objects.map(o=>({
-  o,d:distance(o.x,o.y),
+  o,
+  d:distance(o.x,o.y),
   a:Math.atan2(o.y-py,o.x-px)-dir
  })).sort((a,b)=>b.d-a.d);
 
  for(const item of sorted){
   let {o,d,a}=item;
+
   while(a>Math.PI)a-=Math.PI*2;
   while(a< -Math.PI)a+=Math.PI*2;
-  if(Math.abs(a)>.65||d>.9+7)continue;
+
+  if(Math.abs(a)>.65||d>7.9)continue;
+
   const sx=W/2+(a/(Math.PI/3))*W;
   const size=Math.min(H*.5,H/(d+.2)*.24);
-  const column=Math.max(0,Math.min(zBuffer.length-1,Math.floor(sx/W*zBuffer.length)));
+  const column=Math.max(0,Math.min(zBuffer.length-1,
+   Math.floor(sx/W*zBuffer.length)));
+
   if(d>zBuffer[column]+.3)continue;
+
   const y=H*.48;
   let color='#8a8379';
-  if(o===objects[1])color='#b0a17b';
-  if(o===objects[2])color='#8c8d8b';
-  if(o===objects[5])color='#782d32';
+
+  if(o.type==='key')color='#b0a17b';
+  if(o.type==='fuse')color='#8c8d8b';
+  if(o.type==='exit')color='#782d32';
+  if(o.type==='camera')color='#a6aeb5';
+  if(o.type==='medicine')color='#8b9b83';
+  if(o.type==='roster')color='#c1b39b';
+  if(o.type==='patient')color='#a88b8d';
+  if(o.type==='power')color='#bd6d55';
+
   ctx.save();
   ctx.shadowBlur=flash?15:0;
   ctx.shadowColor=color;
@@ -337,12 +591,123 @@ function drawObjects(){
  }
 }
 
+function drawNurse(){
+ if(!nurseVisible)return;
+
+ if(performance.now()>nurseUntil){
+  nurseVisible=false;
+  return;
+ }
+
+ const dx=nurseX-px;
+ const dy=nurseY-py;
+ const d=Math.hypot(dx,dy);
+
+ let a=Math.atan2(dy,dx)-dir;
+ while(a>Math.PI)a-=Math.PI*2;
+ while(a< -Math.PI)a+=Math.PI*2;
+
+ if(Math.abs(a)>.75 || d<.2)return;
+
+ const sx=W/2+(a/(Math.PI/3))*W;
+ const col=Math.max(0,Math.min(zBuffer.length-1,
+  Math.floor(sx/W*zBuffer.length)));
+
+ if(d>zBuffer[col])return;
+
+ const h=Math.min(H*.85,H/(d+.2)*.7);
+ const cy=H*.48;
+ const flick=Math.sin(performance.now()*.012)*.025;
+
+ ctx.save();
+ ctx.translate(sx,cy);
+ ctx.globalAlpha=.88+flick;
+ ctx.shadowColor='#bd202c';
+ ctx.shadowBlur=flash?30:12;
+
+ // 髪
+ ctx.fillStyle='#08090d';
+ ctx.beginPath();
+ ctx.ellipse(0,-h*.36,h*.14,h*.17,0,0,Math.PI*2);
+ ctx.fill();
+
+ // 顔
+ ctx.fillStyle='#c1b3aa';
+ ctx.beginPath();
+ ctx.ellipse(0,-h*.36,h*.085,h*.105,0,0,Math.PI*2);
+ ctx.fill();
+
+ // 顔の影
+ ctx.fillStyle='#171216';
+ ctx.fillRect(-h*.055,-h*.38,h*.035,h*.018);
+ ctx.fillRect(h*.02,-h*.38,h*.035,h*.018);
+
+ // 首
+ ctx.fillStyle='#b8a9a0';
+ ctx.fillRect(-h*.035,-h*.25,h*.07,h*.07);
+
+ // ナース服
+ ctx.fillStyle='#c9c6c0';
+ ctx.beginPath();
+ ctx.moveTo(-h*.11,-h*.23);
+ ctx.lineTo(h*.11,-h*.23);
+ ctx.lineTo(h*.17,h*.12);
+ ctx.lineTo(-h*.17,h*.12);
+ ctx.closePath();
+ ctx.fill();
+
+ // 襟
+ ctx.fillStyle='#6b3039';
+ ctx.beginPath();
+ ctx.moveTo(-h*.045,-h*.22);
+ ctx.lineTo(0,-h*.15);
+ ctx.lineTo(h*.045,-h*.22);
+ ctx.fill();
+
+ // 腕
+ ctx.strokeStyle='#c1b3aa';
+ ctx.lineWidth=h*.045;
+ ctx.beginPath();
+ ctx.moveTo(-h*.09,-h*.19);
+ ctx.lineTo(-h*.19,h*.04);
+ ctx.moveTo(h*.09,-h*.19);
+ ctx.lineTo(h*.19,h*.04);
+ ctx.stroke();
+
+ // スカート
+ ctx.fillStyle='#292c34';
+ ctx.beginPath();
+ ctx.moveTo(-h*.16,h*.1);
+ ctx.lineTo(h*.16,h*.1);
+ ctx.lineTo(h*.2,h*.43);
+ ctx.lineTo(-h*.2,h*.43);
+ ctx.closePath();
+ ctx.fill();
+
+ // 足
+ ctx.strokeStyle='#17191d';
+ ctx.lineWidth=h*.055;
+ ctx.beginPath();
+ ctx.moveTo(-h*.07,h*.43);
+ ctx.lineTo(-h*.09,h*.58);
+ ctx.moveTo(h*.07,h*.43);
+ ctx.lineTo(h*.09,h*.58);
+ ctx.stroke();
+
+ // ナースキャップ
+ ctx.fillStyle='#e4e0d9';
+ ctx.fillRect(-h*.10,-h*.48,h*.20,h*.045);
+ ctx.fillStyle='#8e303b';
+ ctx.fillRect(-h*.012,-h*.48,h*.024,h*.045);
+
+ ctx.restore();
+}
+
 function draw(){
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle='#07090d';
  ctx.fillRect(0,0,W,H);
 
- // 天井
  let ceiling=ctx.createLinearGradient(0,0,0,H*.49);
  ceiling.addColorStop(0,'#030508');
  ceiling.addColorStop(1,'#29272b');
@@ -352,13 +717,19 @@ function draw(){
  drawFloor();
 
  const rays=Math.min(700,Math.max(300,Math.floor(W/2)));
- for(let i=0;i<rays;i++)drawWallColumn(i,rays,Math.PI/3);
+ zBuffer.length=rays;
+
+ for(let i=0;i<rays;i++){
+  drawWallColumn(i,rays,Math.PI/3);
+ }
 
  drawObjects();
+ drawNurse();
 
- // 懐中電灯の中心光
  if(flash){
-  let glow=ctx.createRadialGradient(W/2,H*.49,10,W/2,H*.49,Math.min(W,H)*.65);
+  let glow=ctx.createRadialGradient(
+   W/2,H*.49,10,W/2,H*.49,Math.min(W,H)*.65
+  );
   glow.addColorStop(0,'rgba(210,205,180,.10)');
   glow.addColorStop(.5,'rgba(170,170,160,.035)');
   glow.addColorStop(1,'rgba(0,0,0,.15)');
@@ -366,78 +737,111 @@ function draw(){
   ctx.fillRect(0,0,W,H);
  }
 
- // 周辺の暗闇
- let v=ctx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.12,W/2,H*.5,Math.max(W,H)*.72);
+ let v=ctx.createRadialGradient(
+  W/2,H*.5,Math.min(W,H)*.12,
+  W/2,H*.5,Math.max(W,H)*.72
+ );
  v.addColorStop(0,'#00000000');
  v.addColorStop(1,'#000000e8');
  ctx.fillStyle=v;
  ctx.fillRect(0,0,W,H);
 
- // 画面のノイズ
  for(let i=0;i<30;i++){
   ctx.fillStyle=`rgba(220,220,220,${Math.random()*.025})`;
   ctx.fillRect(Math.random()*W,Math.random()*H,2,2);
  }
+
+ if(nurseVisible){
+  ctx.fillStyle='rgba(90,0,10,.035)';
+  ctx.fillRect(0,0,W,H);
+ }
+
  requestAnimationFrame(draw);
 }
 
 function loop(t){
  if(!active)return;
+
  let dt=Math.min(.05,(t-last)/1000||.016);
  last=t;
+
  let fw=(keys.KeyW?1:0)-(keys.KeyS?1:0)-touch.y;
  let sd=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touch.x;
+
  let vx=Math.cos(dir)*fw-Math.sin(dir)*sd;
  let vy=Math.sin(dir)*fw+Math.cos(dir)*sd;
  let len=Math.hypot(vx,vy)||1;
- if(fw||sd)move(vx/len*2.1*dt,vy/len*2.1*dt);
+
+ if(fw||sd){
+  move(vx/len*2.1*dt,vy/len*2.1*dt);
+ }
+
  requestAnimationFrame(loop);
 }
 
 $('startBtn').onclick=()=>{
  $('start').style.display='none';
- active=true;last=performance.now();
+ active=true;
+ last=performance.now();
  loop(last);
  message('受付を調べて、夜勤記録を探そう。');
- if(matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.();
+
+ if(matchMedia('(pointer:fine)').matches){
+  canvas.requestPointerLock?.();
+ }
 };
 
-$('journalClose').onclick=()=>$('journal').style.display='none';
+$('journalClose').onclick=()=>{
+ $('journal').style.display='none';
+};
 
 addEventListener('keydown',e=>{
  keys[e.code]=true;
+
  if(e.code==='KeyE')interact();
+
  if(e.code==='KeyF'){
   flash=!flash;
   message(flash?'ライトを点けた。':'ライトを消した。');
  }
 });
-addEventListener('keyup',e=>keys[e.code]=false);
+
+addEventListener('keyup',e=>{
+ keys[e.code]=false;
+});
 
 document.addEventListener('mousemove',e=>{
- if(document.pointerLockElement===canvas&&active)dir+=e.movementX*.0024;
+ if(document.pointerLockElement===canvas&&active){
+  dir+=e.movementX*.0024;
+ }
 });
 
 canvas.addEventListener('click',()=>{
- if(active&&matchMedia('(pointer:fine)').matches&&document.pointerLockElement!==canvas)canvas.requestPointerLock?.();
+ if(active&&matchMedia('(pointer:fine)').matches&&
+ document.pointerLockElement!==canvas){
+  canvas.requestPointerLock?.();
+ }
 });
 
-// 視点操作
+// スマホ視点操作
 let lx=null;
 const look=$('look');
+
 look.addEventListener('pointerdown',e=>{
  lx=e.clientX;
  look.setPointerCapture(e.pointerId);
 });
+
 look.addEventListener('pointermove',e=>{
  if(lx!==null){
   dir+=(e.clientX-lx)*.009;
   lx=e.clientX;
  }
 });
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
- look.addEventListener(ev,()=>lx=null)
-);
+
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
+ look.addEventListener(ev,()=>lx=null);
+});
 
 // ジョイスティック
 const base=$('stickBase');
@@ -453,11 +857,18 @@ base.addEventListener('pointerdown',e=>{
 
 function updateStick(e){
  const rect=base.getBoundingClientRect();
+
  let dx=e.clientX-(rect.left+rect.width/2);
  let dy=e.clientY-(rect.top+rect.height/2);
+
  const radius=43;
  const len=Math.hypot(dx,dy);
- if(len>radius){dx=dx/len*radius;dy=dy/len*radius}
+
+ if(len>radius){
+  dx=dx/len*radius;
+  dy=dy/len*radius;
+ }
+
  touch.x=dx/radius;
  touch.y=dy/radius;
  knob.style.transform=`translate(${dx}px,${dy}px)`;
@@ -472,11 +883,13 @@ function resetStick(){
  touch={x:0,y:0};
  knob.style.transform='translate(0,0)';
 }
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
- base.addEventListener(ev,resetStick)
-);
+
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
+ base.addEventListener(ev,resetStick);
+});
 
 $('act').onclick=interact;
+
 $('light').onclick=()=>{
  flash=!flash;
  message(flash?'ライトを点けた。':'ライトを消した。');
