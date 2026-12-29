@@ -1,37 +1,43 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07090d">
-<title>午前2時17分 — 廃病院</title>
+<meta name="theme-color" content="#050608">
+<title>午前2時17分｜閉鎖病棟</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;color:#eee;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;touch-action:none}
-#game{position:relative;width:100%;height:100%;background:#050608}canvas{display:block;width:100%;height:100%}
-#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 5px #000}
-#brand{position:absolute;top:calc(env(safe-area-inset-top,0px) + 13px);left:15px;font-size:13px;letter-spacing:.14em;color:#d7d9dd}
-#task{position:absolute;top:calc(env(safe-area-inset-top,0px) + 13px);right:15px;text-align:right;max-width:58%;font-size:12px;color:#d4d6db;line-height:1.5}
-#cross{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid #ffffffa8;border-radius:50%;transform:translate(-50%,-50%)}
-#msg{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(90%,540px);padding:12px 15px;border:1px solid #68717a;background:#080b10e8;border-radius:9px;text-align:center;line-height:1.65;font-size:14px;opacity:0;transition:opacity .18s}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;color:white;font-family:system-ui,sans-serif;touch-action:none}
+#game{position:relative;width:100%;height:100%;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 7px #000}
+#brand{position:absolute;top:calc(env(safe-area-inset-top) + 15px);left:15px;font-size:12px;letter-spacing:2px}
+#task{position:absolute;top:calc(env(safe-area-inset-top) + 15px);right:15px;text-align:right;font-size:11px;max-width:55%;color:#ddd}
+#cross{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ddd;border-radius:50%;transform:translate(-50%,-50%)}
+#msg{position:absolute;top:16%;left:50%;transform:translateX(-50%);width:88%;max-width:450px;padding:13px;background:#090c12e8;border:1px solid #65717b;border-radius:9px;text-align:center;font-size:13px;line-height:1.7;opacity:0;transition:.2s}
 #msg.on{opacity:1}
-#bottomhint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);font-size:11px;color:#c0c3c9;white-space:nowrap}
+#inventory{position:absolute;left:15px;top:65px;font-size:11px;color:#d6d6d6}
+#bottomhint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:#bbb}
 #mobile{display:none;position:absolute;inset:0;pointer-events:none}
-#look{position:absolute;left:0;top:18%;bottom:0;width:50%;pointer-events:auto}
-#moveArea{position:absolute;right:0;top:18%;bottom:0;width:50%;pointer-events:auto}
-.pad{position:absolute;right:15px;bottom:42px;width:144px;height:144px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:5px;pointer-events:auto}
-button{font:inherit;color:#fff;background:#111720dc;border:1px solid #aeb5c477;border-radius:11px;touch-action:none}
-.pad button{font-size:18px}#up{grid-area:1/2}#left{grid-area:2/1}#down{grid-area:2/2}#right{grid-area:2/3}
-#act{position:absolute;right:27px;bottom:205px;width:74px;height:54px;font-size:12px;background:#47343bdc;border-color:#c08a91}
-#light{position:absolute;left:18px;bottom:44px;width:60px;height:48px;font-size:12px}
-#inventory{position:absolute;left:14px;bottom:105px;font-size:11px;color:#d5d7dc;max-width:44%;line-height:1.6}
-#start,#ending{position:absolute;inset:0;display:grid;place-items:center;padding:22px;background:linear-gradient(#050608c9,#050608ed)}
-.card{width:min(470px,100%);padding:25px;background:#11151d;border:1px solid #4b535e;border-radius:17px;text-align:center;box-shadow:0 20px 70px #000}
-.card h1{font-size:clamp(23px,6vw,32px);letter-spacing:.09em;margin:0 0 9px}.eyebrow{color:#bd858c;font-size:11px;letter-spacing:.2em}
-.card p{font-size:14px;line-height:1.9;color:#c5c8ce}.primary{background:#713c45;border:1px solid #b66a74;padding:13px 20px;width:100%;font-weight:700;margin-top:8px}
-#ending{display:none}#ending .card{max-width:460px}
-#journal{position:absolute;inset:0;display:none;place-items:center;background:#030406d9;padding:20px;pointer-events:auto}
-#journal .card{text-align:left}#journal h2{margin-top:0}#journalClose{margin-top:12px}
+#look{position:absolute;right:0;top:17%;width:62%;bottom:0;pointer-events:auto;touch-action:none}
+#stickBase{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom) + 35px);width:135px;height:135px;border-radius:50%;background:#aab3c02b;border:2px solid #ffffff55;display:grid;place-items:center;pointer-events:auto;z-index:3;touch-action:none}
+#stick{width:55px;height:55px;border-radius:50%;background:#bfc8d088;border:2px solid #ffffffaa;pointer-events:none}
+button{color:white;background:#161c26e8;border:1px solid #ffffff66;border-radius:13px;font:inherit;touch-action:none}
+#act{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom) + 115px);width:82px;height:59px;background:#713c45e8;border-color:#c98b91;pointer-events:auto;z-index:4}
+#light{position:absolute;right:28px;bottom:calc(env(safe-area-inset-bottom) + 43px);width:70px;height:51px;pointer-events:auto;z-index:4}
+#start,#ending,#journal{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(#030509bd,#030509f2);z-index:10}
+.card{width:min(460px,100%);padding:25px;background:#10151d;border:1px solid #626a76;border-radius:15px;text-align:center;box-shadow:0 20px 80px #000}
+.card h1{font-size:clamp(25px,7vw,35px);letter-spacing:4px;margin:10px 0}
+.card p{font-size:13px;line-height:2;color:#c6c9ce}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#bd858c}
+.primary{width:100%;padding:15px;background:#713c45;border:1px solid #c17b84;margin-top:10px;font-weight:bold}
+#ending,#journal{display:none}
+#journal{z-index:8}
+#journal .card{text-align:left}
+#journalClose{width:100%;padding:12px;margin-top:10px}
 @media(pointer:coarse){#mobile{display:block}#bottomhint{display:none}}
+@media(max-width:380px){#stickBase{width:115px;height:115px}#stick{width:47px;height:47px}}
 </style>
 </head>
 <body>
@@ -40,30 +46,62 @@ button{font:inherit;color:#fff;background:#111720dc;border:1px solid #aeb5c477;b
 <div id="hud">
  <div id="brand">午前2時17分｜閉鎖病棟</div>
  <div id="task">目的：受付で手がかりを探す</div>
- <div id="cross"></div><div id="msg"></div>
  <div id="inventory">所持品：なし</div>
- <div id="bottomhint">WASD：移動 ／ マウス：視点 ／ E：調べる ／ F：ライト</div>
+ <div id="cross"></div>
+ <div id="msg"></div>
+ <div id="bottomhint">WASD 移動 / マウス 視点 / E 調べる / F ライト</div>
 </div>
+
 <div id="mobile">
- <div id="look"></div><div id="moveArea"></div>
- <div class="pad"><button id="up">▲</button><button id="left">◀</button><button id="down">▼</button><button id="right">▶</button></div>
- <button id="act">調べる</button><button id="light">ライト</button>
+ <div id="look"></div>
+ <div id="stickBase"><div id="stick"></div></div>
+ <button id="act">調べる</button>
+ <button id="light">ライト</button>
 </div>
-<div id="start"><div class="card">
- <div class="eyebrow">SHORT FIRST-PERSON HORROR</div>
- <h1>午前2時17分</h1>
- <p>閉鎖された病院で目を覚ました。<br>非常灯だけが、長い廊下を赤く照らしている。<br>遠くで、ナースコールが鳴った。</p>
- <p>左側をスワイプして周囲を見回し、右側のボタンで移動。気になる場所の前で「調べる」を押そう。</p>
- <button class="primary" id="startBtn">探索を開始する</button>
- </div></div>
-<div id="journal"><div class="card"><h2 id="journalTitle">記録</h2><p id="journalText"></p><button class="primary" id="journalClose">閉じる</button></div></div>
-<div id="ending"><div class="card"><div class="eyebrow">CASE FILE 02:17</div><h1 id="endingTitle">END</h1><p id="endingText"></p><button class="primary" onclick="location.reload()">最初から遊ぶ</button></div></div>
+
+<div id="start">
+ <div class="card">
+  <div class="eyebrow">FIRST PERSON HORROR</div>
+  <h1>午前2時17分</h1>
+  <p>閉鎖された病院で目を覚ました。</p>
+  <p>非常灯だけが、長い廊下を赤く照らしている。<br>遠くで、ナースコールが鳴った。</p>
+  <p>病院を探索し、隠された記録を見つけて脱出しよう。</p>
+  <button class="primary" id="startBtn">探索を開始する</button>
+ </div>
 </div>
+
+<div id="journal">
+ <div class="card">
+  <h2 id="journalTitle">記録</h2>
+  <p id="journalText"></p>
+  <button class="primary" id="journalClose">閉じる</button>
+ </div>
+</div>
+
+<div id="ending">
+ <div class="card">
+  <div class="eyebrow">CASE FILE 02:17</div>
+  <h1 id="endingTitle">END</h1>
+  <p id="endingText"></p>
+  <button class="primary" onclick="location.reload()">最初から遊ぶ</button>
+ </div>
+</div>
+</div>
+
 <script>
-const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d');
+const canvas=document.getElementById('screen');
+const ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-let W,H,px=1.5,py=1.5,dir=0,flash=true,active=false,keys={},touch={x:0,y:0};
-let state={note:false,key:false,fuse:false,power:false,door:false,ending:false,seen:false};
+
+let W,H,active=false;
+let px=1.5,py=1.5,dir=0;
+let flash=true;
+let keys={};
+let touch={x:0,y:0};
+let zBuffer=[];
+let flicker=0;
+let last=0;
+
 const map=[
 "111111111111111",
 "100000000000001",
@@ -77,50 +115,375 @@ const map=[
 "100000000000001",
 "111111111111111"
 ];
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio}addEventListener('resize',resize);resize();
-function wall(x,y){return map[Math.floor(y)]?.[Math.floor(x)]!=='0'}
-function message(t){$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(message.timer);message.timer=setTimeout(()=>$('msg').classList.remove('on'),3500)}
-function inventory(){let a=[];if(state.note)a.push('診療記録');if(state.key)a.push('小さな鍵');if(state.fuse)a.push('ヒューズ');if(state.power)a.push('電源復旧');$('inventory').textContent='所持品：'+(a.join('・')||'なし')}
-function task(t){$('task').textContent='目的：'+t}
-function dist(x,y){return Math.hypot(px-x,py-y)}
-function openRecord(title,text){$('journalTitle').textContent=title;$('journalText').textContent=text;$('journal').style.display='grid'}
+
+const state={
+ note:false,key:false,fuse:false,power:false,
+ ending:false
+};
+
+function resize(){
+ const d=Math.min(devicePixelRatio||1,1.5);
+ W=canvas.width=Math.floor(innerWidth*d);
+ H=canvas.height=Math.floor(innerHeight*d);
+}
+addEventListener('resize',resize);
+resize();
+
+function wall(x,y){
+ return map[Math.floor(y)]?.[Math.floor(x)]!=='0';
+}
+
+function message(t){
+ $('msg').textContent=t;
+ $('msg').classList.add('on');
+ clearTimeout(message.timer);
+ message.timer=setTimeout(()=>$('msg').classList.remove('on'),3200);
+}
+
+function task(t){
+ $('task').textContent='目的：'+t;
+}
+
+function inventory(){
+ let a=[];
+ if(state.note)a.push('診療記録');
+ if(state.key)a.push('小さな鍵');
+ if(state.fuse)a.push('ヒューズ');
+ if(state.power)a.push('電源復旧');
+ $('inventory').textContent='所持品：'+(a.join('・')||'なし');
+}
+
+function distance(x,y){
+ return Math.hypot(px-x,py-y);
+}
+
+function record(title,text){
+ $('journalTitle').textContent=title;
+ $('journalText').textContent=text;
+ $('journal').style.display='grid';
+}
+
 function finish(good){
- state.ending=true;active=false;$('ending').style.display='grid';
- if(good){$('endingTitle').textContent='END 01｜夜明け';$('endingText').textContent='非常扉のロックが外れた。冷たい外気が流れ込む。振り返ると、病院の窓には誰もいないはずの病室に、ひとつだけ明かりが灯っていた。あなたは朝の光へ歩き出した。';}
- else{$('endingTitle').textContent='END 02｜記録の続き';$('endingText').textContent='非常扉の向こうに出たはずなのに、そこは見覚えのある受付だった。机の上の記録用紙に、あなたの名前がゆっくりと浮かび上がる。';}
+ active=false;
+ state.ending=true;
+ $('ending').style.display='grid';
+ if(good){
+  $('endingTitle').textContent='END 01｜夜明け';
+  $('endingText').textContent='非常扉のロックが外れた。冷たい外気が流れ込む。振り返ると、病院の窓には誰もいないはずの病室に、ひとつだけ明かりが灯っていた。あなたは朝の光へ歩き出した。';
+ }else{
+  $('endingTitle').textContent='END 02｜記録の続き';
+  $('endingText').textContent='非常扉の向こうに出たはずなのに、そこは見覚えのある受付だった。机の上の記録用紙に、あなたの名前がゆっくりと浮かび上がる。';
+ }
 }
+
 const objects=[
- {x:3.5,y:1.5,r:.95,run(){state.note=true;inventory();openRecord('夜勤記録','午前2時17分。地下の保管室で予備ヒューズを確認。非常扉の鍵は病室B-07に保管。電源盤を復旧させない限り、非常扉は開かない。最後の一行だけ筆圧が強い。「ナースコールが鳴っても、返事をしてはいけない。」');task('病室B-07で鍵を探す')}},
- {x:12.5,y:3.5,r:1.05,run(){if(!state.key){state.key=true;inventory();openRecord('小さな鍵','B-07と刻まれた古い鍵。金属がひどく冷たい。');task('地下の保管室でヒューズを探す')}else message('鍵が落ちていた場所には、もう何もない。')}},
- {x:3.5,y:9.5,r:1.05,run(){if(!state.fuse){state.fuse=true;inventory();openRecord('予備ヒューズ','埃をかぶった箱の中に、未使用のヒューズが一本残っていた。');task('受付近くの電源盤を復旧する')}else message('ヒューズの箱は空だ。')}},
- {x:7.5,y:5.5,r:1.1,run(){if(!state.note)message('受付のカウンター。書類が散らばっている。夜勤記録が必要そうだ。');else openRecord('受付の案内','非常扉：東側廊下の突き当たり。電源盤：受付裏。病室B-07：東病棟。')}},
- {x:7.5,y:1.5,r:1.0,run(){if(!state.fuse){message('電源盤のカバーが開いている。ヒューズが足りない。');return}if(!state.power){state.power=true;inventory();task('東側廊下の非常扉へ向かう');message('ヒューズを取り付けた。遠くで古い照明が一斉に点灯した。');}else message('電源は復旧している。')}},
- {x:13.5,y:9.5,r:1.1,run(){if(!state.power){message('非常扉は電子ロックで閉ざされている。電源盤を復旧させよう。');return}if(!state.key){message('非常扉のロックは解除されたが、手動ラッチに鍵が必要だ。');return}message('鍵を差し込む。背後でナースコールが鳴った。');setTimeout(()=>finish(true),1200)}}
+ {x:3.5,y:1.5,r:1,run(){
+  state.note=true;inventory();
+  record('夜勤記録','午前2時17分。地下の保管室で予備ヒューズを確認。非常扉の鍵は病室B-07に保管。電源盤を復旧させない限り、非常扉は開かない。最後の一行。「ナースコールが鳴っても、返事をしてはいけない。」');
+  task('病室B-07で鍵を探す');
+ }},
+ {x:12.5,y:3.5,r:1,run(){
+  if(!state.key){
+   state.key=true;inventory();
+   record('小さな鍵','B-07と刻まれた古い鍵。金属がひどく冷たい。');
+   task('地下の保管室でヒューズを探す');
+  }else message('鍵が落ちていた場所には、もう何もない。');
+ }},
+ {x:3.5,y:9.5,r:1,run(){
+  if(!state.fuse){
+   state.fuse=true;inventory();
+   record('予備ヒューズ','埃をかぶった箱の中に、未使用のヒューズが一本残っていた。');
+   task('受付裏の電源盤を復旧する');
+  }else message('ヒューズの箱は空だ。');
+ }},
+ {x:7.5,y:5.5,r:1,run(){
+  if(!state.note)message('受付のカウンター。書類が散らばっている。');
+  else record('受付の案内','非常扉：東側廊下の突き当たり。電源盤：受付裏。病室B-07：東病棟。');
+ }},
+ {x:7.5,y:1.5,r:1,run(){
+  if(!state.fuse){
+   message('電源盤のカバーが開いている。ヒューズが足りない。');
+   return;
+  }
+  if(!state.power){
+   state.power=true;inventory();
+   task('東側廊下の非常扉へ向かう');
+   message('ヒューズを取り付けた。遠くで古い照明が点灯した。');
+  }else message('電源は復旧している。');
+ }},
+ {x:13.5,y:9.5,r:1,run(){
+  if(!state.power){message('非常扉は電子ロックで閉ざされている。');return}
+  if(!state.key){message('手動ラッチに鍵が必要だ。');return}
+  message('鍵を差し込む。背後でナースコールが鳴った。');
+  setTimeout(()=>finish(true),1300);
+ }}
 ];
-function interact(){if(!active)return;let best=null,bd=99;for(let o of objects){let d=dist(o.x,o.y);let a=Math.atan2(o.y-py,o.x-px)-dir;while(a>Math.PI)a-=Math.PI*2;while(a< -Math.PI)a+=Math.PI*2;if(d<o.r&&Math.abs(a)<1.0&&d<bd){best=o;bd=d}}if(best)best.run();else{message('近くに調べられるものはない。');}}
-function move(dx,dy){let nx=px+dx,ny=py+dy;if(!wall(nx,py))px=nx;if(!wall(px,ny))py=ny}
-function draw(){
- ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#05070a';ctx.fillRect(0,0,W,H);let horizon=H*.49;
- let g=ctx.createLinearGradient(0,0,0,horizon);g.addColorStop(0,'#080b10');g.addColorStop(1,'#33383d');ctx.fillStyle=g;ctx.fillRect(0,0,W,horizon);
- let f=ctx.createLinearGradient(0,horizon,0,H);f.addColorStop(0,'#343338');f.addColorStop(1,'#090a0d');ctx.fillStyle=f;ctx.fillRect(0,horizon,W,H-horizon);
- const rays=Math.max(260,Math.floor(W/3)),fov=Math.PI/3;
- for(let i=0;i<rays;i++){let a=dir+(i/rays-.5)*fov,d=.03;while(d<18&&!wall(px+Math.cos(a)*d,py+Math.sin(a)*d))d+=.025;let corrected=d*Math.cos(a-dir),wh=Math.min(H*1.4,H/(corrected+.1)*.78),top=horizon-wh/2;let center=1-Math.abs(i/rays-.5)*1.6;let light=flash?Math.max(.18,center):.17;let shade=Math.max(7,Math.floor(105/(1+corrected*.48)*light));let stripe=(i%37<2)?-8:0;let r=Math.max(3,shade*.78+stripe),gg=Math.max(4,shade*.86+stripe),b=Math.max(5,shade+stripe);ctx.fillStyle=`rgb(${r},${gg},${b})`;ctx.fillRect(i*W/rays,top,W/rays+1,wh);
- if(corrected<6&&i%61<2){ctx.fillStyle='#74777a';ctx.fillRect(i*W/rays,top+wh*.22,W/rays+1,Math.max(1,2*devicePixelRatio));}}
- // vignette
- let v=ctx.createRadialGradient(W/2,H*.52,Math.min(W,H)*.08,W/2,H*.52,Math.max(W,H)*.72);v.addColorStop(0,'#0000');v.addColorStop(1,'#000000e8');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
- // visible interactable props, simple shapes in perspective
- for(let o of objects){let dx=o.x-px,dy=o.y-py,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-dir;while(a>Math.PI)a-=Math.PI*2;while(a< -Math.PI)a+=Math.PI*2;if(Math.abs(a)<.22&&d<7){let sx=W/2+(a/(fov/2))*W/2,sz=Math.min(H*.25,H/(d+.3)*.17);ctx.fillStyle=o===objects[1]?'#9a8b62':o===objects[2]?'#7a7770':'#817d76';ctx.fillRect(sx-sz*.25,horizon-sz*.45,sz*.5,sz*.65);}}
- requestAnimationFrame(draw)
+
+function interact(){
+ if(!active)return;
+ let best=null,bd=99;
+ for(const o of objects){
+  const d=distance(o.x,o.y);
+  let a=Math.atan2(o.y-py,o.x-px)-dir;
+  while(a>Math.PI)a-=Math.PI*2;
+  while(a< -Math.PI)a+=Math.PI*2;
+  if(d<o.r&&Math.abs(a)<.9&&d<bd){best=o;bd=d}
+ }
+ if(best)best.run();
+ else message('近くに調べられるものはない。');
 }
-let last=0;function loop(t){if(!active)return;let dt=Math.min(.05,(t-last)/1000||.016);last=t;let fw=(keys.KeyW?1:0)-(keys.KeyS?1:0)-touch.y,sd=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touch.x;let vx=Math.cos(dir)*fw-Math.sin(dir)*sd,vy=Math.sin(dir)*fw+Math.cos(dir)*sd,len=Math.hypot(vx,vy)||1;if(fw||sd)move(vx/len*2.1*dt,vy/len*2.1*dt);requestAnimationFrame(loop)}
-$('startBtn').onclick=()=>{$('start').style.display='none';active=true;last=0;loop(0);message('受付を調べて、夜勤記録を探そう。');if(matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()};
+
+function move(dx,dy){
+ let nx=px+dx,ny=py+dy;
+ if(!wall(nx,py))px=nx;
+ if(!wall(px,ny))py=ny;
+}
+
+function drawFloor(){
+ const g=ctx.createLinearGradient(0,H*.48,0,H);
+ g.addColorStop(0,'#36343a');
+ g.addColorStop(.35,'#222127');
+ g.addColorStop(1,'#050608');
+ ctx.fillStyle=g;
+ ctx.fillRect(0,H*.48,W,H*.52);
+
+ // 床のタイル
+ for(let i=1;i<=13;i++){
+  let y=H*.48+(i/14)*(H*.52);
+  ctx.strokeStyle=`rgba(180,170,160,${.07+i*.003})`;
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ }
+ for(let i=-5;i<=5;i++){
+  ctx.strokeStyle='#aaa9a015';
+  ctx.beginPath();
+  ctx.moveTo(W/2+i*W*.04,H*.48);
+  ctx.lineTo(W/2+i*W*.25,H);
+  ctx.stroke();
+ }
+}
+
+function drawWallColumn(i,rays,fov){
+ const cameraX=2*i/rays-1;
+ const a=dir+cameraX*fov/2;
+ const rx=Math.cos(a),ry=Math.sin(a);
+ let d=0,hitX=0,hitY=0,side=0;
+ while(d<18){
+  d+=.025;
+  const x=px+rx*d,y=py+ry*d;
+  if(wall(x,y)){hitX=x;hitY=y;break}
+ }
+ const corrected=Math.max(.05,d*Math.cos(a-dir));
+ zBuffer[i]=corrected;
+ const height=Math.min(H*1.7,H*.88/corrected);
+ const top=H*.48-height/2;
+ const frac=(Math.abs(rx)>Math.abs(ry))?hitY-Math.floor(hitY):hitX-Math.floor(hitX);
+ side=Math.abs(rx)>Math.abs(ry)?0:1;
+ const beam=Math.max(0,1-Math.abs(cameraX)*1.65);
+ let shade=flash?Math.max(.12,.75*beam+.16):.13;
+ shade*=1/(1+corrected*.32);
+ const tile=Math.floor(hitY*3+hitX*2)%2;
+ const mortar=(Math.floor(hitY*5)%2===0);
+ let base=side===0?[100,91,87]:[79,82,87];
+ let noise=(Math.sin(frac*80+hitX*17+hitY*9)*7);
+ let r=(base[0]+noise)*(shade*1.8);
+ let g=(base[1]+noise)*(shade*1.8);
+ let b=(base[2]+noise)*(shade*1.8);
+ if(tile===0){r*=.9;g*=.91;b*=.94}
+ if(mortar&&frac<.025){r*=.55;g*=.55;b*=.55}
+ ctx.fillStyle=`rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`;
+ ctx.fillRect(i*W/rays,top,W/rays+1,height);
+
+ // 壁の汚れ
+ if(i%37===0&&corrected<7){
+  ctx.fillStyle=`rgba(10,10,10,${shade})`;
+  ctx.fillRect(i*W/rays,top+height*.2,W/rays+1,height*.18);
+ }
+ // 赤い非常灯の雰囲気
+ if(i%53<2){
+  ctx.fillStyle=`rgba(105,15,20,${.12/(corrected*.4+1)})`;
+  ctx.fillRect(i*W/rays,top,W/rays+1,height);
+ }
+}
+
+function drawObjects(){
+ const sorted=objects.map(o=>({
+  o,d:distance(o.x,o.y),
+  a:Math.atan2(o.y-py,o.x-px)-dir
+ })).sort((a,b)=>b.d-a.d);
+
+ for(const item of sorted){
+  let {o,d,a}=item;
+  while(a>Math.PI)a-=Math.PI*2;
+  while(a< -Math.PI)a+=Math.PI*2;
+  if(Math.abs(a)>.65||d>.9+7)continue;
+  const sx=W/2+(a/(Math.PI/3))*W;
+  const size=Math.min(H*.5,H/(d+.2)*.24);
+  const column=Math.max(0,Math.min(zBuffer.length-1,Math.floor(sx/W*zBuffer.length)));
+  if(d>zBuffer[column]+.3)continue;
+  const y=H*.48;
+  let color='#8a8379';
+  if(o===objects[1])color='#b0a17b';
+  if(o===objects[2])color='#8c8d8b';
+  if(o===objects[5])color='#782d32';
+  ctx.save();
+  ctx.shadowBlur=flash?15:0;
+  ctx.shadowColor=color;
+  ctx.fillStyle=color;
+  ctx.fillRect(sx-size*.24,y-size*.48,size*.48,size*.65);
+  ctx.fillStyle='#29282a';
+  ctx.fillRect(sx-size*.17,y-size*.38,size*.34,size*.1);
+  ctx.restore();
+ }
+}
+
+function draw(){
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.fillStyle='#07090d';
+ ctx.fillRect(0,0,W,H);
+
+ // 天井
+ let ceiling=ctx.createLinearGradient(0,0,0,H*.49);
+ ceiling.addColorStop(0,'#030508');
+ ceiling.addColorStop(1,'#29272b');
+ ctx.fillStyle=ceiling;
+ ctx.fillRect(0,0,W,H*.5);
+
+ drawFloor();
+
+ const rays=Math.min(700,Math.max(300,Math.floor(W/2)));
+ for(let i=0;i<rays;i++)drawWallColumn(i,rays,Math.PI/3);
+
+ drawObjects();
+
+ // 懐中電灯の中心光
+ if(flash){
+  let glow=ctx.createRadialGradient(W/2,H*.49,10,W/2,H*.49,Math.min(W,H)*.65);
+  glow.addColorStop(0,'rgba(210,205,180,.10)');
+  glow.addColorStop(.5,'rgba(170,170,160,.035)');
+  glow.addColorStop(1,'rgba(0,0,0,.15)');
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,W,H);
+ }
+
+ // 周辺の暗闇
+ let v=ctx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.12,W/2,H*.5,Math.max(W,H)*.72);
+ v.addColorStop(0,'#00000000');
+ v.addColorStop(1,'#000000e8');
+ ctx.fillStyle=v;
+ ctx.fillRect(0,0,W,H);
+
+ // 画面のノイズ
+ for(let i=0;i<30;i++){
+  ctx.fillStyle=`rgba(220,220,220,${Math.random()*.025})`;
+  ctx.fillRect(Math.random()*W,Math.random()*H,2,2);
+ }
+ requestAnimationFrame(draw);
+}
+
+function loop(t){
+ if(!active)return;
+ let dt=Math.min(.05,(t-last)/1000||.016);
+ last=t;
+ let fw=(keys.KeyW?1:0)-(keys.KeyS?1:0)-touch.y;
+ let sd=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touch.x;
+ let vx=Math.cos(dir)*fw-Math.sin(dir)*sd;
+ let vy=Math.sin(dir)*fw+Math.cos(dir)*sd;
+ let len=Math.hypot(vx,vy)||1;
+ if(fw||sd)move(vx/len*2.1*dt,vy/len*2.1*dt);
+ requestAnimationFrame(loop);
+}
+
+$('startBtn').onclick=()=>{
+ $('start').style.display='none';
+ active=true;last=performance.now();
+ loop(last);
+ message('受付を調べて、夜勤記録を探そう。');
+ if(matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.();
+};
+
 $('journalClose').onclick=()=>$('journal').style.display='none';
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='KeyF'){flash=!flash;message(flash?'ライトを点けた。':'ライトを消した。')}});addEventListener('keyup',e=>keys[e.code]=false);
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&active)dir+=e.movementX*.0024});
-canvas.addEventListener('click',()=>{if(active&&matchMedia('(pointer:fine)').matches&&document.pointerLockElement!==canvas)canvas.requestPointerLock?.()});
-let lx=null;$('look').addEventListener('pointerdown',e=>{lx=e.clientX;$('look').setPointerCapture(e.pointerId)});$('look').addEventListener('pointermove',e=>{if(lx!==null){dir+=(e.clientX-lx)*.009;lx=e.clientX}});['pointerup','pointercancel'].forEach(ev=>$('look').addEventListener(ev,()=>lx=null));
-function bind(id,x,y){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();touch={x,y};b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>touch={x:0,y:0}))}
-bind('up',0,1);bind('down',0,-1);bind('left',-1,0);bind('right',1,0);$('act').onclick=interact;$('light').onclick=()=>{flash=!flash;message(flash?'ライトを点けた。':'ライトを消した。')};
-inventory();draw();
+
+addEventListener('keydown',e=>{
+ keys[e.code]=true;
+ if(e.code==='KeyE')interact();
+ if(e.code==='KeyF'){
+  flash=!flash;
+  message(flash?'ライトを点けた。':'ライトを消した。');
+ }
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+
+document.addEventListener('mousemove',e=>{
+ if(document.pointerLockElement===canvas&&active)dir+=e.movementX*.0024;
+});
+
+canvas.addEventListener('click',()=>{
+ if(active&&matchMedia('(pointer:fine)').matches&&document.pointerLockElement!==canvas)canvas.requestPointerLock?.();
+});
+
+// 視点操作
+let lx=null;
+const look=$('look');
+look.addEventListener('pointerdown',e=>{
+ lx=e.clientX;
+ look.setPointerCapture(e.pointerId);
+});
+look.addEventListener('pointermove',e=>{
+ if(lx!==null){
+  dir+=(e.clientX-lx)*.009;
+  lx=e.clientX;
+ }
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
+ look.addEventListener(ev,()=>lx=null)
+);
+
+// ジョイスティック
+const base=$('stickBase');
+const knob=$('stick');
+let stickId=null;
+
+base.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ stickId=e.pointerId;
+ base.setPointerCapture(e.pointerId);
+ updateStick(e);
+});
+
+function updateStick(e){
+ const rect=base.getBoundingClientRect();
+ let dx=e.clientX-(rect.left+rect.width/2);
+ let dy=e.clientY-(rect.top+rect.height/2);
+ const radius=43;
+ const len=Math.hypot(dx,dy);
+ if(len>radius){dx=dx/len*radius;dy=dy/len*radius}
+ touch.x=dx/radius;
+ touch.y=dy/radius;
+ knob.style.transform=`translate(${dx}px,${dy}px)`;
+}
+
+base.addEventListener('pointermove',e=>{
+ if(e.pointerId===stickId)updateStick(e);
+});
+
+function resetStick(){
+ stickId=null;
+ touch={x:0,y:0};
+ knob.style.transform='translate(0,0)';
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
+ base.addEventListener(ev,resetStick)
+);
+
+$('act').onclick=interact;
+$('light').onclick=()=>{
+ flash=!flash;
+ message(flash?'ライトを点けた。':'ライトを消した。');
+};
+
+inventory();
+draw();
 </script>
-</body></html>
+</body>
+</html>
